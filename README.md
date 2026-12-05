@@ -55,8 +55,9 @@ Después del primer despliegue:
    - `NODE_USE_SYSTEM_CA=1`
    - `NODE_EXTRA_CA_CERTS=/app/certs/sectigo-public-server-auth-ca-dv-r36.pem`
 
-   El certificado adicional completa la cadena TLS que el sitio del BCV no
-   entrega, sin deshabilitar la validación de certificados.
+   El archivo contiene los intermedios Sectigo DV R36 y OV R36. El BCV usa
+   OV R36 y omite ese intermedio en su cadena TLS. Se conserva el nombre del
+   archivo para mantener la configuración de Railway.
 2. Genere un dominio público y verifique
    `https://<servicio>.up.railway.app/health`.
 3. Consulte dos veces `/tasas/actuales`; la segunda respuesta debe indicar
